@@ -1,0 +1,1244 @@
+{
+  "project": "Wearable-Signal Stress-Risk Classification",
+  "sih_problem_id": "SIH26186",
+  "data_source": "wesad",
+  "synthetic_notice": null,
+  "sensor": "wrist",
+  "trained_at": "2026-11-30T16:39:10+00:00",
+  "seed": 42,
+  "preprocess": {
+    "window_s": 60.0,
+    "step_s": 30.0,
+    "min_label_purity": 0.8,
+    "max_nan_fraction": 0.2,
+    "max_gap_s": 2.0
+  },
+  "train_config": {
+    "seed": 42,
+    "n_test_subjects": 3,
+    "outer_folds": 4,
+    "inner_folds": 3,
+    "beta": 2.0,
+    "min_stress_precision": 0.6,
+    "threshold_grid": [
+      0.1,
+      0.12,
+      0.14,
+      0.16,
+      0.18,
+      0.2,
+      0.22,
+      0.24,
+      0.26,
+      0.28,
+      0.3,
+      0.32,
+      0.34,
+      0.36,
+      0.38,
+      0.4,
+      0.42,
+      0.44,
+      0.46,
+      0.48,
+      0.5,
+      0.52,
+      0.54,
+      0.56,
+      0.58,
+      0.6,
+      0.62,
+      0.64,
+      0.66,
+      0.68,
+      0.7,
+      0.72,
+      0.74,
+      0.76,
+      0.78,
+      0.8,
+      0.82,
+      0.84,
+      0.86,
+      0.88,
+      0.9
+    ],
+    "models": [
+      "xgboost"
+    ],
+    "fast": false,
+    "use_smote": false,
+    "redundancy_threshold": null,
+    "run_loso": false,
+    "n_jobs": 1,
+    "permutation_repeats": 10,
+    "shap_max_samples": 200
+  },
+  "classes": [
+    "Baseline",
+    "Stress",
+    "Amusement"
+  ],
+  "label_map": {
+    "1": 0,
+    "2": 1,
+    "3": 2
+  },
+  "stress_index": 1,
+  "feature_names": [
+    "wrist_bvp_std",
+    "wrist_bvp_range",
+    "wrist_bvp_n_peaks",
+    "wrist_bvp_hr_mean",
+    "wrist_bvp_hr_std",
+    "wrist_bvp_ibi_mean",
+    "wrist_bvp_sdnn",
+    "wrist_bvp_rmssd",
+    "wrist_bvp_pnn50",
+    "wrist_bvp_amp_mean",
+    "wrist_bvp_valid_ibi_ratio",
+    "wrist_eda_mean",
+    "wrist_eda_std",
+    "wrist_eda_min",
+    "wrist_eda_max",
+    "wrist_eda_range",
+    "wrist_eda_slope",
+    "wrist_eda_diff_mean_abs",
+    "wrist_eda_diff_std",
+    "wrist_eda_tonic_mean",
+    "wrist_eda_phasic_std",
+    "wrist_eda_phasic_max",
+    "wrist_eda_scr_count",
+    "wrist_eda_scr_amp_mean",
+    "wrist_temp_mean",
+    "wrist_temp_std",
+    "wrist_temp_min",
+    "wrist_temp_max",
+    "wrist_temp_range",
+    "wrist_temp_slope",
+    "wrist_temp_delta",
+    "wrist_acc_x_mean",
+    "wrist_acc_y_mean",
+    "wrist_acc_z_mean",
+    "wrist_acc_x_std",
+    "wrist_acc_y_std",
+    "wrist_acc_z_std",
+    "wrist_acc_mag_mean",
+    "wrist_acc_mag_std",
+    "wrist_acc_mag_max",
+    "wrist_acc_intensity"
+  ],
+  "active_features": [
+    "wrist_bvp_std",
+    "wrist_bvp_range",
+    "wrist_bvp_n_peaks",
+    "wrist_bvp_hr_mean",
+    "wrist_bvp_hr_std",
+    "wrist_bvp_ibi_mean",
+    "wrist_bvp_sdnn",
+    "wrist_bvp_rmssd",
+    "wrist_bvp_pnn50",
+    "wrist_bvp_amp_mean",
+    "wrist_bvp_valid_ibi_ratio",
+    "wrist_eda_mean",
+    "wrist_eda_std",
+    "wrist_eda_min",
+    "wrist_eda_max",
+    "wrist_eda_range",
+    "wrist_eda_slope",
+    "wrist_eda_diff_mean_abs",
+    "wrist_eda_diff_std",
+    "wrist_eda_tonic_mean",
+    "wrist_eda_phasic_std",
+    "wrist_eda_phasic_max",
+    "wrist_eda_scr_count",
+    "wrist_eda_scr_amp_mean",
+    "wrist_temp_mean",
+    "wrist_temp_std",
+    "wrist_temp_min",
+    "wrist_temp_max",
+    "wrist_temp_range",
+    "wrist_temp_slope",
+    "wrist_temp_delta",
+    "wrist_acc_x_mean",
+    "wrist_acc_y_mean",
+    "wrist_acc_z_mean",
+    "wrist_acc_x_std",
+    "wrist_acc_y_std",
+    "wrist_acc_z_std",
+    "wrist_acc_mag_mean",
+    "wrist_acc_mag_std",
+    "wrist_acc_mag_max",
+    "wrist_acc_intensity"
+  ],
+  "feature_set": "A0",
+  "eps": 0.05,
+  "arm_features": [
+    "wrist_bvp_std",
+    "wrist_bvp_range",
+    "wrist_bvp_n_peaks",
+    "wrist_bvp_hr_mean",
+    "wrist_bvp_hr_std",
+    "wrist_bvp_ibi_mean",
+    "wrist_bvp_sdnn",
+    "wrist_bvp_rmssd",
+    "wrist_bvp_pnn50",
+    "wrist_bvp_amp_mean",
+    "wrist_bvp_valid_ibi_ratio",
+    "wrist_eda_mean",
+    "wrist_eda_std",
+    "wrist_eda_min",
+    "wrist_eda_max",
+    "wrist_eda_range",
+    "wrist_eda_slope",
+    "wrist_eda_diff_mean_abs",
+    "wrist_eda_diff_std",
+    "wrist_eda_tonic_mean",
+    "wrist_eda_phasic_std",
+    "wrist_eda_phasic_max",
+    "wrist_eda_scr_count",
+    "wrist_eda_scr_amp_mean",
+    "wrist_temp_mean",
+    "wrist_temp_std",
+    "wrist_temp_min",
+    "wrist_temp_max",
+    "wrist_temp_range",
+    "wrist_temp_slope",
+    "wrist_temp_delta",
+    "wrist_acc_x_mean",
+    "wrist_acc_y_mean",
+    "wrist_acc_z_mean",
+    "wrist_acc_x_std",
+    "wrist_acc_y_std",
+    "wrist_acc_z_std",
+    "wrist_acc_mag_mean",
+    "wrist_acc_mag_std",
+    "wrist_acc_mag_max",
+    "wrist_acc_intensity"
+  ],
+  "model_feature_definitions": [
+    {
+      "name": "wrist_bvp_std",
+      "signal": "BVP",
+      "description": "Pulse-wave amplitude variability"
+    },
+    {
+      "name": "wrist_bvp_range",
+      "signal": "BVP",
+      "description": "Pulse-wave amplitude range"
+    },
+    {
+      "name": "wrist_bvp_n_peaks",
+      "signal": "BVP",
+      "description": "Number of detected pulse peaks"
+    },
+    {
+      "name": "wrist_bvp_hr_mean",
+      "signal": "BVP",
+      "description": "Mean heart rate from pulse peaks (bpm)"
+    },
+    {
+      "name": "wrist_bvp_hr_std",
+      "signal": "BVP",
+      "description": "Heart-rate variability within the window (bpm)"
+    },
+    {
+      "name": "wrist_bvp_ibi_mean",
+      "signal": "BVP",
+      "description": "Mean inter-beat interval (s)"
+    },
+    {
+      "name": "wrist_bvp_sdnn",
+      "signal": "BVP",
+      "description": "Overall heart-rate variability (SDNN, s)"
+    },
+    {
+      "name": "wrist_bvp_rmssd",
+      "signal": "BVP",
+      "description": "Short-term heart-rate variability (RMSSD, s)"
+    },
+    {
+      "name": "wrist_bvp_pnn50",
+      "signal": "BVP",
+      "description": "Share of successive beat intervals differing by >50 ms"
+    },
+    {
+      "name": "wrist_bvp_amp_mean",
+      "signal": "BVP",
+      "description": "Mean pulse-peak prominence"
+    },
+    {
+      "name": "wrist_bvp_valid_ibi_ratio",
+      "signal": "BVP",
+      "description": "Share of beat intervals that passed quality checks"
+    },
+    {
+      "name": "wrist_eda_mean",
+      "signal": "EDA",
+      "description": "Average skin conductance (\u00b5S)"
+    },
+    {
+      "name": "wrist_eda_std",
+      "signal": "EDA",
+      "description": "Variability of skin conductance"
+    },
+    {
+      "name": "wrist_eda_min",
+      "signal": "EDA",
+      "description": "Lowest skin conductance"
+    },
+    {
+      "name": "wrist_eda_max",
+      "signal": "EDA",
+      "description": "Highest skin conductance"
+    },
+    {
+      "name": "wrist_eda_range",
+      "signal": "EDA",
+      "description": "Skin conductance range (max - min)"
+    },
+    {
+      "name": "wrist_eda_slope",
+      "signal": "EDA",
+      "description": "Trend of skin conductance (\u00b5S/min)"
+    },
+    {
+      "name": "wrist_eda_diff_mean_abs",
+      "signal": "EDA",
+      "description": "Average rate of change of skin conductance"
+    },
+    {
+      "name": "wrist_eda_diff_std",
+      "signal": "EDA",
+      "description": "Variability of the rate of change of skin conductance"
+    },
+    {
+      "name": "wrist_eda_tonic_mean",
+      "signal": "EDA",
+      "description": "Slow (tonic) skin conductance level"
+    },
+    {
+      "name": "wrist_eda_phasic_std",
+      "signal": "EDA",
+      "description": "Strength of fast (phasic) skin conductance responses"
+    },
+    {
+      "name": "wrist_eda_phasic_max",
+      "signal": "EDA",
+      "description": "Largest fast skin conductance deviation"
+    },
+    {
+      "name": "wrist_eda_scr_count",
+      "signal": "EDA",
+      "description": "Number of skin conductance responses"
+    },
+    {
+      "name": "wrist_eda_scr_amp_mean",
+      "signal": "EDA",
+      "description": "Average amplitude of skin conductance responses"
+    },
+    {
+      "name": "wrist_temp_mean",
+      "signal": "TEMP",
+      "description": "Average skin temperature (\u00b0C)"
+    },
+    {
+      "name": "wrist_temp_std",
+      "signal": "TEMP",
+      "description": "Variability of skin temperature"
+    },
+    {
+      "name": "wrist_temp_min",
+      "signal": "TEMP",
+      "description": "Lowest skin temperature"
+    },
+    {
+      "name": "wrist_temp_max",
+      "signal": "TEMP",
+      "description": "Highest skin temperature"
+    },
+    {
+      "name": "wrist_temp_range",
+      "signal": "TEMP",
+      "description": "Skin temperature range"
+    },
+    {
+      "name": "wrist_temp_slope",
+      "signal": "TEMP",
+      "description": "Trend of skin temperature (\u00b0C/min)"
+    },
+    {
+      "name": "wrist_temp_delta",
+      "signal": "TEMP",
+      "description": "Skin temperature change over the window"
+    },
+    {
+      "name": "wrist_acc_x_mean",
+      "signal": "ACC",
+      "description": "Mean acceleration, x axis"
+    },
+    {
+      "name": "wrist_acc_y_mean",
+      "signal": "ACC",
+      "description": "Mean acceleration, y axis"
+    },
+    {
+      "name": "wrist_acc_z_mean",
+      "signal": "ACC",
+      "description": "Mean acceleration, z axis"
+    },
+    {
+      "name": "wrist_acc_x_std",
+      "signal": "ACC",
+      "description": "Movement variability, x axis"
+    },
+    {
+      "name": "wrist_acc_y_std",
+      "signal": "ACC",
+      "description": "Movement variability, y axis"
+    },
+    {
+      "name": "wrist_acc_z_std",
+      "signal": "ACC",
+      "description": "Movement variability, z axis"
+    },
+    {
+      "name": "wrist_acc_mag_mean",
+      "signal": "ACC",
+      "description": "Mean acceleration magnitude"
+    },
+    {
+      "name": "wrist_acc_mag_std",
+      "signal": "ACC",
+      "description": "Variability of acceleration magnitude"
+    },
+    {
+      "name": "wrist_acc_mag_max",
+      "signal": "ACC",
+      "description": "Peak acceleration magnitude"
+    },
+    {
+      "name": "wrist_acc_intensity",
+      "signal": "ACC",
+      "description": "Movement intensity (mean absolute change of magnitude)"
+    }
+  ],
+  "variant": "wrist_xgb_selected",
+  "redundancy_threshold": null,
+  "feature_quality": {
+    "inactive_features": {},
+    "active_features": [
+      "wrist_bvp_std",
+      "wrist_bvp_range",
+      "wrist_bvp_n_peaks",
+      "wrist_bvp_hr_mean",
+      "wrist_bvp_hr_std",
+      "wrist_bvp_ibi_mean",
+      "wrist_bvp_sdnn",
+      "wrist_bvp_rmssd",
+      "wrist_bvp_pnn50",
+      "wrist_bvp_amp_mean",
+      "wrist_bvp_valid_ibi_ratio",
+      "wrist_eda_mean",
+      "wrist_eda_std",
+      "wrist_eda_min",
+      "wrist_eda_max",
+      "wrist_eda_range",
+      "wrist_eda_slope",
+      "wrist_eda_diff_mean_abs",
+      "wrist_eda_diff_std",
+      "wrist_eda_tonic_mean",
+      "wrist_eda_phasic_std",
+      "wrist_eda_phasic_max",
+      "wrist_eda_scr_count",
+      "wrist_eda_scr_amp_mean",
+      "wrist_temp_mean",
+      "wrist_temp_std",
+      "wrist_temp_min",
+      "wrist_temp_max",
+      "wrist_temp_range",
+      "wrist_temp_slope",
+      "wrist_temp_delta",
+      "wrist_acc_x_mean",
+      "wrist_acc_y_mean",
+      "wrist_acc_z_mean",
+      "wrist_acc_x_std",
+      "wrist_acc_y_std",
+      "wrist_acc_z_std",
+      "wrist_acc_mag_mean",
+      "wrist_acc_mag_std",
+      "wrist_acc_mag_max",
+      "wrist_acc_intensity"
+    ],
+    "nan_fraction_development": {
+      "wrist_bvp_std": 0.0,
+      "wrist_bvp_range": 0.0,
+      "wrist_bvp_n_peaks": 0.0,
+      "wrist_bvp_hr_mean": 0.0,
+      "wrist_bvp_hr_std": 0.0,
+      "wrist_bvp_ibi_mean": 0.0,
+      "wrist_bvp_sdnn": 0.0,
+      "wrist_bvp_rmssd": 0.0,
+      "wrist_bvp_pnn50": 0.0,
+      "wrist_bvp_amp_mean": 0.0,
+      "wrist_bvp_valid_ibi_ratio": 0.0,
+      "wrist_eda_mean": 0.0,
+      "wrist_eda_std": 0.0,
+      "wrist_eda_min": 0.0,
+      "wrist_eda_max": 0.0,
+      "wrist_eda_range": 0.0,
+      "wrist_eda_slope": 0.0,
+      "wrist_eda_diff_mean_abs": 0.0,
+      "wrist_eda_diff_std": 0.0,
+      "wrist_eda_tonic_mean": 0.0,
+      "wrist_eda_phasic_std": 0.0,
+      "wrist_eda_phasic_max": 0.0,
+      "wrist_eda_scr_count": 0.0,
+      "wrist_eda_scr_amp_mean": 0.0,
+      "wrist_temp_mean": 0.0,
+      "wrist_temp_std": 0.0,
+      "wrist_temp_min": 0.0,
+      "wrist_temp_max": 0.0,
+      "wrist_temp_range": 0.0,
+      "wrist_temp_slope": 0.0,
+      "wrist_temp_delta": 0.0,
+      "wrist_acc_x_mean": 0.0,
+      "wrist_acc_y_mean": 0.0,
+      "wrist_acc_z_mean": 0.0,
+      "wrist_acc_x_std": 0.0,
+      "wrist_acc_y_std": 0.0,
+      "wrist_acc_z_std": 0.0,
+      "wrist_acc_mag_mean": 0.0,
+      "wrist_acc_mag_std": 0.0,
+      "wrist_acc_mag_max": 0.0,
+      "wrist_acc_intensity": 0.0
+    }
+  },
+  "feature_schema_hash": "f4597101c498d666",
+  "protocol": {
+    "held_out_first_accessed": "phase 4 (final evaluation), after model, threshold and explainability were fixed",
+    "feature_activity_determined_on": "development participants only",
+    "hyperparameter_tuning": "participant-grouped inner CV on development participants",
+    "threshold_selection": "development nested out-of-fold predictions",
+    "model_selection": "development nested out-of-fold predictions",
+    "explainability": "development out-of-fold held-out folds (permutation importance, SHAP); RF impurity importance from development training data",
+    "loso": "skipped",
+    "svm_calibration": "participant-grouped cross-fitted sigmoid calibration",
+    "feature_set": "A0",
+    "feature_construction": "row-wise from the same window's existing features; no labels, no other rows",
+    "fold_local_selector": "off",
+    "synchronization": "WESAD pickles contain no per-sample timestamps. Following the dataset documentation (the pickles hold synchronised chest, wrist and label streams), every channel is assumed to start at t = 0 of the same recording and to run at its documented sampling rate. This cannot be verified from the files: only the duration agreement between channels and labels is checked (warning above 2 s, error above 5 %). A residual clock offset between the wrist and chest devices or the labels would shift windows relative to their labels; the 80 % label-purity rule limits but does not remove this effect."
+  },
+  "fold_warnings": [],
+  "synchronization_note": "WESAD pickles contain no per-sample timestamps. Following the dataset documentation (the pickles hold synchronised chest, wrist and label streams), every channel is assumed to start at t = 0 of the same recording and to run at its documented sampling rate. This cannot be verified from the files: only the duration agreement between channels and labels is checked (warning above 2 s, error above 5 %). A residual clock offset between the wrist and chest devices or the labels would shift windows relative to their labels; the 80 % label-purity rule limits but does not remove this effect.",
+  "feature_definitions": [
+    {
+      "name": "wrist_bvp_std",
+      "signal": "BVP",
+      "description": "Pulse-wave amplitude variability"
+    },
+    {
+      "name": "wrist_bvp_range",
+      "signal": "BVP",
+      "description": "Pulse-wave amplitude range"
+    },
+    {
+      "name": "wrist_bvp_n_peaks",
+      "signal": "BVP",
+      "description": "Number of detected pulse peaks"
+    },
+    {
+      "name": "wrist_bvp_hr_mean",
+      "signal": "BVP",
+      "description": "Mean heart rate from pulse peaks (bpm)"
+    },
+    {
+      "name": "wrist_bvp_hr_std",
+      "signal": "BVP",
+      "description": "Heart-rate variability within the window (bpm)"
+    },
+    {
+      "name": "wrist_bvp_ibi_mean",
+      "signal": "BVP",
+      "description": "Mean inter-beat interval (s)"
+    },
+    {
+      "name": "wrist_bvp_sdnn",
+      "signal": "BVP",
+      "description": "Overall heart-rate variability (SDNN, s)"
+    },
+    {
+      "name": "wrist_bvp_rmssd",
+      "signal": "BVP",
+      "description": "Short-term heart-rate variability (RMSSD, s)"
+    },
+    {
+      "name": "wrist_bvp_pnn50",
+      "signal": "BVP",
+      "description": "Share of successive beat intervals differing by >50 ms"
+    },
+    {
+      "name": "wrist_bvp_amp_mean",
+      "signal": "BVP",
+      "description": "Mean pulse-peak prominence"
+    },
+    {
+      "name": "wrist_bvp_valid_ibi_ratio",
+      "signal": "BVP",
+      "description": "Share of beat intervals that passed quality checks"
+    },
+    {
+      "name": "wrist_eda_mean",
+      "signal": "EDA",
+      "description": "Average skin conductance (\u00b5S)"
+    },
+    {
+      "name": "wrist_eda_std",
+      "signal": "EDA",
+      "description": "Variability of skin conductance"
+    },
+    {
+      "name": "wrist_eda_min",
+      "signal": "EDA",
+      "description": "Lowest skin conductance"
+    },
+    {
+      "name": "wrist_eda_max",
+      "signal": "EDA",
+      "description": "Highest skin conductance"
+    },
+    {
+      "name": "wrist_eda_range",
+      "signal": "EDA",
+      "description": "Skin conductance range (max - min)"
+    },
+    {
+      "name": "wrist_eda_slope",
+      "signal": "EDA",
+      "description": "Trend of skin conductance (\u00b5S/min)"
+    },
+    {
+      "name": "wrist_eda_diff_mean_abs",
+      "signal": "EDA",
+      "description": "Average rate of change of skin conductance"
+    },
+    {
+      "name": "wrist_eda_diff_std",
+      "signal": "EDA",
+      "description": "Variability of the rate of change of skin conductance"
+    },
+    {
+      "name": "wrist_eda_tonic_mean",
+      "signal": "EDA",
+      "description": "Slow (tonic) skin conductance level"
+    },
+    {
+      "name": "wrist_eda_phasic_std",
+      "signal": "EDA",
+      "description": "Strength of fast (phasic) skin conductance responses"
+    },
+    {
+      "name": "wrist_eda_phasic_max",
+      "signal": "EDA",
+      "description": "Largest fast skin conductance deviation"
+    },
+    {
+      "name": "wrist_eda_scr_count",
+      "signal": "EDA",
+      "description": "Number of skin conductance responses"
+    },
+    {
+      "name": "wrist_eda_scr_amp_mean",
+      "signal": "EDA",
+      "description": "Average amplitude of skin conductance responses"
+    },
+    {
+      "name": "wrist_temp_mean",
+      "signal": "TEMP",
+      "description": "Average skin temperature (\u00b0C)"
+    },
+    {
+      "name": "wrist_temp_std",
+      "signal": "TEMP",
+      "description": "Variability of skin temperature"
+    },
+    {
+      "name": "wrist_temp_min",
+      "signal": "TEMP",
+      "description": "Lowest skin temperature"
+    },
+    {
+      "name": "wrist_temp_max",
+      "signal": "TEMP",
+      "description": "Highest skin temperature"
+    },
+    {
+      "name": "wrist_temp_range",
+      "signal": "TEMP",
+      "description": "Skin temperature range"
+    },
+    {
+      "name": "wrist_temp_slope",
+      "signal": "TEMP",
+      "description": "Trend of skin temperature (\u00b0C/min)"
+    },
+    {
+      "name": "wrist_temp_delta",
+      "signal": "TEMP",
+      "description": "Skin temperature change over the window"
+    },
+    {
+      "name": "wrist_acc_x_mean",
+      "signal": "ACC",
+      "description": "Mean acceleration, x axis"
+    },
+    {
+      "name": "wrist_acc_y_mean",
+      "signal": "ACC",
+      "description": "Mean acceleration, y axis"
+    },
+    {
+      "name": "wrist_acc_z_mean",
+      "signal": "ACC",
+      "description": "Mean acceleration, z axis"
+    },
+    {
+      "name": "wrist_acc_x_std",
+      "signal": "ACC",
+      "description": "Movement variability, x axis"
+    },
+    {
+      "name": "wrist_acc_y_std",
+      "signal": "ACC",
+      "description": "Movement variability, y axis"
+    },
+    {
+      "name": "wrist_acc_z_std",
+      "signal": "ACC",
+      "description": "Movement variability, z axis"
+    },
+    {
+      "name": "wrist_acc_mag_mean",
+      "signal": "ACC",
+      "description": "Mean acceleration magnitude"
+    },
+    {
+      "name": "wrist_acc_mag_std",
+      "signal": "ACC",
+      "description": "Variability of acceleration magnitude"
+    },
+    {
+      "name": "wrist_acc_mag_max",
+      "signal": "ACC",
+      "description": "Peak acceleration magnitude"
+    },
+    {
+      "name": "wrist_acc_intensity",
+      "signal": "ACC",
+      "description": "Movement intensity (mean absolute change of magnitude)"
+    }
+  ],
+  "best_model": "xgboost",
+  "models": {
+    "xgboost": {
+      "display": "XGBoost",
+      "params": {
+        "max_depth": 3,
+        "learning_rate": 0.1
+      },
+      "threshold": 0.2
+    }
+  },
+  "decision_rule": "Stress if P(stress) >= threshold, otherwise the more probable non-stress class.",
+  "risk_defaults": {
+    "elevated": 0.35,
+    "high": 0.65
+  },
+  "split": {
+    "test_subjects": [
+      "S9",
+      "S14",
+      "S16"
+    ],
+    "development_subjects": [
+      "S2",
+      "S3",
+      "S4",
+      "S5",
+      "S6",
+      "S7",
+      "S8",
+      "S10",
+      "S11",
+      "S13",
+      "S15",
+      "S17"
+    ],
+    "n_subjects_total": 15,
+    "n_subjects_development": 12,
+    "n_subjects_test": 3,
+    "n_windows_development": 837,
+    "n_windows_test": 212,
+    "outer_folds": 4,
+    "inner_folds": 3,
+    "class_counts_all": {
+      "Baseline": 570,
+      "Stress": 313,
+      "Amusement": 166
+    },
+    "class_counts_development": {
+      "Baseline": 455,
+      "Stress": 250,
+      "Amusement": 132
+    },
+    "class_counts_test": {
+      "Baseline": 115,
+      "Stress": 63,
+      "Amusement": 34
+    },
+    "windows_per_subject": {
+      "S2": 67,
+      "S3": 68,
+      "S4": 68,
+      "S5": 70,
+      "S6": 70,
+      "S7": 70,
+      "S8": 70,
+      "S9": 70,
+      "S10": 71,
+      "S11": 70,
+      "S13": 70,
+      "S14": 70,
+      "S15": 71,
+      "S16": 72,
+      "S17": 72
+    }
+  },
+  "feature_stats": {
+    "wrist_bvp_std": {
+      "median": 38.827572405627215,
+      "p05": 8.463916960216,
+      "p95": 121.33557799421735,
+      "class_mean": {
+        "Baseline": 44.35488293846763,
+        "Stress": 65.11586833670594,
+        "Amusement": 36.91451646059342
+      }
+    },
+    "wrist_bvp_range": {
+      "median": 479.1817062268911,
+      "p05": 79.50031206989323,
+      "p95": 1377.9631067862038,
+      "class_mean": {
+        "Baseline": 524.7081785812413,
+        "Stress": 705.974058397082,
+        "Amusement": 455.7478376094021
+      }
+    },
+    "wrist_bvp_n_peaks": {
+      "median": 73.0,
+      "p05": 58.0,
+      "p95": 93.0,
+      "class_mean": {
+        "Baseline": 71.80439560439561,
+        "Stress": 79.284,
+        "Amusement": 69.68181818181819
+      }
+    },
+    "wrist_bvp_hr_mean": {
+      "median": 77.27322248619026,
+      "p05": 59.36498366460377,
+      "p95": 105.85498455909362,
+      "class_mean": {
+        "Baseline": 74.57668787993207,
+        "Stress": 93.05376344388779,
+        "Amusement": 71.81009162719585
+      }
+    },
+    "wrist_bvp_hr_std": {
+      "median": 10.820409435275836,
+      "p05": 6.738496442038915,
+      "p95": 16.45941938898036,
+      "class_mean": {
+        "Baseline": 9.730897820593453,
+        "Stress": 14.46852298056661,
+        "Amusement": 10.075853760901836
+      }
+    },
+    "wrist_bvp_ibi_mean": {
+      "median": 0.7912660256410257,
+      "p05": 0.5798295454545455,
+      "p95": 1.0332512486126526,
+      "class_mean": {
+        "Baseline": 0.8375610734044187,
+        "Stress": 0.67337646009028,
+        "Amusement": 0.8634703552923052
+      }
+    },
+    "wrist_bvp_sdnn": {
+      "median": 0.10882720441173167,
+      "p05": 0.05935437746315054,
+      "p95": 0.14847241454744825,
+      "class_mean": {
+        "Baseline": 0.10579374595810638,
+        "Stress": 0.10520680529125198,
+        "Amusement": 0.11470168655724872
+      }
+    },
+    "wrist_bvp_rmssd": {
+      "median": 0.14476721048035412,
+      "p05": 0.06508278107840258,
+      "p95": 0.22038871466095747,
+      "class_mean": {
+        "Baseline": 0.1384176387794407,
+        "Stress": 0.14399928098188,
+        "Amusement": 0.1558060043888962
+      }
+    },
+    "wrist_bvp_pnn50": {
+      "median": 0.6153846153846154,
+      "p05": 0.2,
+      "p95": 0.8402539682539681,
+      "class_mean": {
+        "Baseline": 0.5220504094784053,
+        "Stress": 0.6640962991903792,
+        "Amusement": 0.5941057452575403
+      }
+    },
+    "wrist_bvp_amp_mean": {
+      "median": 88.47361137696998,
+      "p05": 21.37553340920747,
+      "p95": 282.14849500537076,
+      "class_mean": {
+        "Baseline": 97.51414740297548,
+        "Stress": 143.25651131017875,
+        "Amusement": 85.24873967603538
+      }
+    },
+    "wrist_bvp_valid_ibi_ratio": {
+      "median": 0.782608695652174,
+      "p05": 0.5426190476190476,
+      "p95": 0.9536764705882351,
+      "class_mean": {
+        "Baseline": 0.8180466976535333,
+        "Stress": 0.6555074365459814,
+        "Amusement": 0.8119835691914981
+      }
+    },
+    "wrist_eda_mean": {
+      "median": 1.0922580578914851,
+      "p05": 0.13162561488579425,
+      "p95": 8.123157980731541,
+      "class_mean": {
+        "Baseline": 1.5835165843622168,
+        "Stress": 4.02616577084576,
+        "Amusement": 1.620459961577059
+      }
+    },
+    "wrist_eda_std": {
+      "median": 0.029987727031162554,
+      "p05": 0.0021156410170280653,
+      "p95": 0.2828602486665187,
+      "class_mean": {
+        "Baseline": 0.043225070395868974,
+        "Stress": 0.1395735249318388,
+        "Amusement": 0.05485967909679282
+      }
+    },
+    "wrist_eda_min": {
+      "median": 1.0408611467382678,
+      "p05": 0.12271925323763365,
+      "p95": 7.668570408875055,
+      "class_mean": {
+        "Baseline": 1.490029470626716,
+        "Stress": 3.7125032209264317,
+        "Amusement": 1.5255062277528602
+      }
+    },
+    "wrist_eda_max": {
+      "median": 1.2252886636738596,
+      "p05": 0.1403918216111695,
+      "p95": 8.498107823356435,
+      "class_mean": {
+        "Baseline": 1.6694565763895497,
+        "Stress": 4.361838235397968,
+        "Amusement": 1.7439363184752974
+      }
+    },
+    "wrist_eda_range": {
+      "median": 0.12966902207143016,
+      "p05": 0.01133576214306622,
+      "p95": 1.2824443857956387,
+      "class_mean": {
+        "Baseline": 0.17942710576283358,
+        "Stress": 0.6493350144715366,
+        "Amusement": 0.21843009072243721
+      }
+    },
+    "wrist_eda_slope": {
+      "median": -0.013517145349472735,
+      "p05": -0.4951551086630015,
+      "p95": 0.39048528272580263,
+      "class_mean": {
+        "Baseline": -0.09551741971117765,
+        "Stress": 0.0859431877060097,
+        "Amusement": 0.002719644599227961
+      }
+    },
+    "wrist_eda_diff_mean_abs": {
+      "median": 0.00907647125265076,
+      "p05": 0.0021702469662100224,
+      "p95": 0.16396641086141783,
+      "class_mean": {
+        "Baseline": 0.012161604545596059,
+        "Stress": 0.07218346958563,
+        "Amusement": 0.012191827311664252
+      }
+    },
+    "wrist_eda_diff_std": {
+      "median": 0.016165033833377796,
+      "p05": 0.0029059977579303556,
+      "p95": 0.24886774808687875,
+      "class_mean": {
+        "Baseline": 0.023459953344115814,
+        "Stress": 0.11408034136889943,
+        "Amusement": 0.02045225663463096
+      }
+    },
+    "wrist_eda_tonic_mean": {
+      "median": 1.0908827897118025,
+      "p05": 0.13179233738796206,
+      "p95": 8.137459211394603,
+      "class_mean": {
+        "Baseline": 1.58394531452606,
+        "Stress": 4.022619686062368,
+        "Amusement": 1.6184282609443157
+      }
+    },
+    "wrist_eda_phasic_std": {
+      "median": 0.007707818073157438,
+      "p05": 0.0009611872375225017,
+      "p95": 0.14542786063187307,
+      "class_mean": {
+        "Baseline": 0.011423166143047685,
+        "Stress": 0.07216584827038686,
+        "Amusement": 0.013727826680236647
+      }
+    },
+    "wrist_eda_phasic_max": {
+      "median": 0.031454025167547695,
+      "p05": 0.0024049625462173483,
+      "p95": 0.448336601887807,
+      "class_mean": {
+        "Baseline": 0.040349468644505185,
+        "Stress": 0.2301702024877127,
+        "Amusement": 0.057506731999822015
+      }
+    },
+    "wrist_eda_scr_count": {
+      "median": 4.0,
+      "p05": 0.0,
+      "p95": 22.0,
+      "class_mean": {
+        "Baseline": 3.903296703296703,
+        "Stress": 13.344,
+        "Amusement": 2.946969696969697
+      }
+    },
+    "wrist_eda_scr_amp_mean": {
+      "median": 0.02591049591038047,
+      "p05": 0.0,
+      "p95": 0.21751744474051457,
+      "class_mean": {
+        "Baseline": 0.024684142703709243,
+        "Stress": 0.10884376630221225,
+        "Amusement": 0.03169300492926248
+      }
+    },
+    "wrist_temp_mean": {
+      "median": 33.40349090303709,
+      "p05": 30.176890568452507,
+      "p95": 35.55690293054863,
+      "class_mean": {
+        "Baseline": 33.66403226129,
+        "Stress": 32.71282038728261,
+        "Amusement": 32.97070828330855
+      }
+    },
+    "wrist_temp_std": {
+      "median": 0.02207163483728589,
+      "p05": 0.010307316415192468,
+      "p95": 0.09113190162057372,
+      "class_mean": {
+        "Baseline": 0.03455134908834292,
+        "Stress": 0.0318157972064698,
+        "Amusement": 0.020905074462199857
+      }
+    },
+    "wrist_temp_min": {
+      "median": 33.33887348571127,
+      "p05": 30.125519043606083,
+      "p95": 35.47577044247729,
+      "class_mean": {
+        "Baseline": 33.59881746234137,
+        "Stress": 32.65082434680223,
+        "Amusement": 32.927637272511916
+      }
+    },
+    "wrist_temp_max": {
+      "median": 33.44752104804422,
+      "p05": 30.21286941452986,
+      "p95": 35.660563925693005,
+      "class_mean": {
+        "Baseline": 33.73081587759961,
+        "Stress": 32.775247918717824,
+        "Amusement": 33.01519842376632
+      }
+    },
+    "wrist_temp_range": {
+      "median": 0.0946321361587934,
+      "p05": 0.04704769962181246,
+      "p95": 0.3000531162763556,
+      "class_mean": {
+        "Baseline": 0.1319984152582405,
+        "Stress": 0.12442357191558522,
+        "Amusement": 0.08756115125440166
+      }
+    },
+    "wrist_temp_slope": {
+      "median": -0.01684693749958594,
+      "p05": -0.17333710987572803,
+      "p95": 0.24873114411810843,
+      "class_mean": {
+        "Baseline": 0.029133390219465146,
+        "Stress": -0.07608941354592937,
+        "Amusement": -0.012706832471921498
+      }
+    },
+    "wrist_temp_delta": {
+      "median": -0.01570592546038796,
+      "p05": -0.16241550324668594,
+      "p95": 0.21668408997550667,
+      "class_mean": {
+        "Baseline": 0.030170205646904855,
+        "Stress": -0.07609023230851547,
+        "Amusement": -0.012510985673016702
+      }
+    },
+    "wrist_acc_x_mean": {
+      "median": 36.891666666666666,
+      "p05": -53.70197916666667,
+      "p95": 60.5228125,
+      "class_mean": {
+        "Baseline": 16.014031593406592,
+        "Stress": 17.312795833333332,
+        "Amusement": 22.16960227272727
+      }
+    },
+    "wrist_acc_y_mean": {
+      "median": -8.294791666666667,
+      "p05": -42.9646875,
+      "p95": 54.7253125,
+      "class_mean": {
+        "Baseline": -6.596148122710623,
+        "Stress": -4.120262500000001,
+        "Amusement": -2.3392755681818183
+      }
+    },
+    "wrist_acc_z_mean": {
+      "median": 11.51875,
+      "p05": -50.77010416666666,
+      "p95": 49.875520833333326,
+      "class_mean": {
+        "Baseline": 10.781339285714285,
+        "Stress": 1.5155541666666668,
+        "Amusement": 19.065514520202022
+      }
+    },
+    "wrist_acc_x_std": {
+      "median": 5.184003172152664,
+      "p05": 0.3587561514030908,
+      "p95": 19.676409243264413,
+      "class_mean": {
+        "Baseline": 7.724447115404059,
+        "Stress": 7.0797940290997055,
+        "Amusement": 5.113728423583924
+      }
+    },
+    "wrist_acc_y_std": {
+      "median": 4.333962763531441,
+      "p05": 0.41428301847690746,
+      "p95": 24.484785517157942,
+      "class_mean": {
+        "Baseline": 7.690983846301774,
+        "Stress": 7.361217977536518,
+        "Amusement": 5.462980797507614
+      }
+    },
+    "wrist_acc_z_std": {
+      "median": 8.534826386487463,
+      "p05": 0.506774173546758,
+      "p95": 28.16436133835632,
+      "class_mean": {
+        "Baseline": 11.962867974300618,
+        "Stress": 11.045592340368334,
+        "Amusement": 5.269306921136727
+      }
+    },
+    "wrist_acc_mag_mean": {
+      "median": 63.22901092752334,
+      "p05": 62.62372106810832,
+      "p95": 65.3399925949982,
+      "class_mean": {
+        "Baseline": 63.5672803254482,
+        "Stress": 63.87931018288099,
+        "Amusement": 63.336754060350714
+      }
+    },
+    "wrist_acc_mag_std": {
+      "median": 1.6971759489760492,
+      "p05": 0.3014127896849435,
+      "p95": 9.636049158625063,
+      "class_mean": {
+        "Baseline": 1.8824054428088388,
+        "Stress": 4.77091365766008,
+        "Amusement": 1.1353507226304453
+      }
+    },
+    "wrist_acc_mag_max": {
+      "median": 84.01785524517987,
+      "p05": 64.85368146836385,
+      "p95": 162.12956092442136,
+      "class_mean": {
+        "Baseline": 86.70136848054439,
+        "Stress": 114.031110922803,
+        "Amusement": 77.27955271522657
+      }
+    },
+    "wrist_acc_intensity": {
+      "median": 0.6422701946760534,
+      "p05": 0.1408071468161544,
+      "p95": 3.8560386732410796,
+      "class_mean": {
+        "Baseline": 0.7465107592846525,
+        "Stress": 1.9580299746149337,
+        "Amusement": 0.4042933445608161
+      }
+    }
+  },
+  "n_subjects": 15,
+  "shap_available": true,
+  "versions": {
+    "python": "3.11.18",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "numpy": "2.4.6",
+    "pandas": "3.1.1",
+    "scipy": "1.17.1",
+    "sklearn": "1.9.1",
+    "xgboost": "3.2.0",
+    "lightgbm": "4.7.0",
+    "shap": "0.51.0",
+    "imblearn": "not installed",
+    "joblib": "1.6.0"
+  }
+}

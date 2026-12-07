@@ -1,0 +1,44 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+# dataset (never commit, licence restricted) and generated artifacts
+data/raw/*
+!data/raw/.gitkeep
+data/external/*
+!data/external/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+data/*.sqlite3
+models/*
+!models/.gitkeep
+reports/*
+!reports/.gitkeep
+logs/*
+!logs/.gitkeep
+*.pkl
+*.joblib
+
+# Participant-level experimental data - keep local, do not publish
+experiments/**/features_dev_*.csv
+experiments/**/per_participant_*.csv
+experiments/**/oof_loso_*.csv
+experiments/**/loso_predictions_*.csv
+experiments/**/s7_s13_*.csv
+experiments/feature_error_analysis_s7_s13_20261130/
+
+# Internal participant split and extraction manifests
+experiments/stage0_split.json
+experiments/**/chest_manifest.json
+experiments/v4/extraction_manifest.json
+
+# Participant-level prediction diagnostics
+experiments/four_model_dev_fusion_all90_20261130/multiclass_error_diagnostics.csv
+
+# Local experiment outputs and participant-level diagnostics
+experiments/
+
+# Local experiment outputs and participant-level diagnostics
+experiments/

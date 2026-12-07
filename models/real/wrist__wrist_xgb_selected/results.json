@@ -1,0 +1,426 @@
+{
+  "sensor": "wrist",
+  "best_model": "xgboost",
+  "models": {
+    "xgboost": {
+      "display": "XGBoost",
+      "params": {
+        "max_depth": 3,
+        "learning_rate": 0.1
+      },
+      "outer_fold_params": [
+        {
+          "max_depth": 5,
+          "learning_rate": 0.1
+        },
+        {
+          "max_depth": 3,
+          "learning_rate": 0.1
+        },
+        {
+          "max_depth": 3,
+          "learning_rate": 0.1
+        },
+        {
+          "max_depth": 5,
+          "learning_rate": 0.1
+        }
+      ],
+      "tuning_table": [
+        {
+          "params": {
+            "max_depth": 3,
+            "learning_rate": 0.05
+          },
+          "score": 0.9205350118017309,
+          "stress_recall": 0.936,
+          "stress_precision": 0.8634686346863468,
+          "macro_f1": 0.7079118747651396
+        },
+        {
+          "params": {
+            "max_depth": 3,
+            "learning_rate": 0.1
+          },
+          "score": 0.9353078721745907,
+          "stress_recall": 0.96,
+          "stress_precision": 0.8480565371024735,
+          "macro_f1": 0.7074922790672208
+        },
+        {
+          "params": {
+            "max_depth": 5,
+            "learning_rate": 0.05
+          },
+          "score": 0.9246309246309248,
+          "stress_recall": 0.952,
+          "stress_precision": 0.8292682926829268,
+          "macro_f1": 0.7043926935413496
+        },
+        {
+          "params": {
+            "max_depth": 5,
+            "learning_rate": 0.1
+          },
+          "score": 0.9301412872841445,
+          "stress_recall": 0.948,
+          "stress_precision": 0.864963503649635,
+          "macro_f1": 0.714764049808883
+        }
+      ],
+      "threshold": 0.2,
+      "threshold_info": {
+        "floor_satisfied": true,
+        "min_precision": 0.6,
+        "validation_precision": 0.8148148148148148,
+        "validation_recall": 0.968,
+        "validation_fbeta": 0.9329221279876636,
+        "validation_fpr": 0.09369676320272573
+      },
+      "dev_oof_at_threshold": {
+        "n": 837,
+        "threshold": 0.2,
+        "accuracy": 0.7837514934289128,
+        "macro_f1": 0.7174509497435881,
+        "weighted_f1": 0.7794380498379806,
+        "stress_precision": 0.8148148148148148,
+        "stress_recall": 0.968,
+        "stress_f1": 0.8848263254113345,
+        "stress_fbeta": 0.9329221279876636,
+        "beta": 2.0,
+        "stress_fpr": 0.09369676320272573,
+        "stress_fn": 8,
+        "stress_fp": 55,
+        "stress_tp": 242,
+        "stress_tn": 532,
+        "per_class": {
+          "Baseline": {
+            "precision": 0.8520286396181385,
+            "recall": 0.7846153846153846,
+            "f1": 0.816933638443936,
+            "support": 455
+          },
+          "Stress": {
+            "precision": 0.8148148148148148,
+            "recall": 0.968,
+            "f1": 0.8848263254113345,
+            "support": 250
+          },
+          "Amusement": {
+            "precision": 0.47107438016528924,
+            "recall": 0.4318181818181818,
+            "f1": 0.4505928853754941,
+            "support": 132
+          }
+        },
+        "confusion_matrix": [
+          [
+            357,
+            39,
+            59
+          ],
+          [
+            3,
+            242,
+            5
+          ],
+          [
+            59,
+            16,
+            57
+          ]
+        ],
+        "n_threshold_overrides": 34,
+        "stress_roc_auc": 0.9848449744463373,
+        "stress_pr_auc": 0.9672196387516065,
+        "macro_roc_auc_ovr": 0.8784797997972941
+      },
+      "dev_oof_argmax": {
+        "n": 837,
+        "threshold": null,
+        "accuracy": 0.7861409796893668,
+        "macro_f1": 0.7266569625847108,
+        "weighted_f1": 0.7853949322842025,
+        "stress_precision": 0.8669201520912547,
+        "stress_recall": 0.912,
+        "stress_f1": 0.8888888888888888,
+        "stress_fbeta": 0.9026128266033254,
+        "beta": 2.0,
+        "stress_fpr": 0.059625212947189095,
+        "stress_fn": 22,
+        "stress_fp": 35,
+        "stress_tp": 228,
+        "stress_tn": 552,
+        "per_class": {
+          "Baseline": {
+            "precision": 0.8306997742663657,
+            "recall": 0.8087912087912088,
+            "f1": 0.8195991091314031,
+            "support": 455
+          },
+          "Stress": {
+            "precision": 0.8669201520912547,
+            "recall": 0.912,
+            "f1": 0.8888888888888888,
+            "support": 250
+          },
+          "Amusement": {
+            "precision": 0.4732824427480916,
+            "recall": 0.4696969696969697,
+            "f1": 0.4714828897338403,
+            "support": 132
+          }
+        },
+        "confusion_matrix": [
+          [
+            368,
+            26,
+            61
+          ],
+          [
+            14,
+            228,
+            8
+          ],
+          [
+            61,
+            9,
+            62
+          ]
+        ],
+        "n_threshold_overrides": 0,
+        "stress_roc_auc": 0.9848449744463373,
+        "stress_pr_auc": 0.9672196387516065,
+        "macro_roc_auc_ovr": 0.8784797997972941
+      },
+      "selection_score_dev": 0.9329221279876636,
+      "train_seconds": 19.7,
+      "test_at_threshold": {
+        "n": 212,
+        "threshold": 0.2,
+        "accuracy": 0.7452830188679245,
+        "macro_f1": 0.6987785192621901,
+        "weighted_f1": 0.7543856948974258,
+        "stress_precision": 0.8181818181818182,
+        "stress_recall": 0.7142857142857143,
+        "stress_f1": 0.7627118644067796,
+        "stress_fbeta": 0.7328990228013029,
+        "beta": 2.0,
+        "stress_fpr": 0.06711409395973154,
+        "stress_fn": 18,
+        "stress_fp": 10,
+        "stress_tp": 45,
+        "stress_tn": 139,
+        "per_class": {
+          "Baseline": {
+            "precision": 0.8440366972477065,
+            "recall": 0.8,
+            "f1": 0.8214285714285714,
+            "support": 115
+          },
+          "Stress": {
+            "precision": 0.8181818181818182,
+            "recall": 0.7142857142857143,
+            "f1": 0.7627118644067796,
+            "support": 63
+          },
+          "Amusement": {
+            "precision": 0.4375,
+            "recall": 0.6176470588235294,
+            "f1": 0.5121951219512195,
+            "support": 34
+          }
+        },
+        "confusion_matrix": [
+          [
+            92,
+            0,
+            23
+          ],
+          [
+            14,
+            45,
+            4
+          ],
+          [
+            3,
+            10,
+            21
+          ]
+        ],
+        "n_threshold_overrides": 14,
+        "stress_roc_auc": 0.9197826781719399,
+        "stress_pr_auc": 0.8804161081426979,
+        "macro_roc_auc_ovr": 0.8628049448746274
+      },
+      "test_argmax": {
+        "n": 212,
+        "threshold": null,
+        "accuracy": 0.7028301886792453,
+        "macro_f1": 0.6573229030856149,
+        "weighted_f1": 0.7088509507761186,
+        "stress_precision": 0.8780487804878049,
+        "stress_recall": 0.5714285714285714,
+        "stress_f1": 0.6923076923076923,
+        "stress_fbeta": 0.6143344709897611,
+        "beta": 2.0,
+        "stress_fpr": 0.03355704697986577,
+        "stress_fn": 27,
+        "stress_fp": 5,
+        "stress_tp": 36,
+        "stress_tn": 144,
+        "per_class": {
+          "Baseline": {
+            "precision": 0.7603305785123967,
+            "recall": 0.8,
+            "f1": 0.7796610169491526,
+            "support": 115
+          },
+          "Stress": {
+            "precision": 0.8780487804878049,
+            "recall": 0.5714285714285714,
+            "f1": 0.6923076923076923,
+            "support": 63
+          },
+          "Amusement": {
+            "precision": 0.42,
+            "recall": 0.6176470588235294,
+            "f1": 0.5,
+            "support": 34
+          }
+        },
+        "confusion_matrix": [
+          [
+            92,
+            0,
+            23
+          ],
+          [
+            21,
+            36,
+            6
+          ],
+          [
+            8,
+            5,
+            21
+          ]
+        ],
+        "n_threshold_overrides": 0,
+        "stress_roc_auc": 0.9197826781719399,
+        "stress_pr_auc": 0.8804161081426979,
+        "macro_roc_auc_ovr": 0.8628049448746274
+      },
+      "test_per_subject": [
+        {
+          "subject": "S14",
+          "n_windows": 70,
+          "n_stress": 21,
+          "accuracy": 0.6714285714285714,
+          "stress_recall": 0.3333333333333333,
+          "stress_precision": 0.875,
+          "stress_f1": 0.4827586206896552,
+          "stress_fn": 14,
+          "stress_fp": 1
+        },
+        {
+          "subject": "S16",
+          "n_windows": 72,
+          "n_stress": 22,
+          "accuracy": 0.6388888888888888,
+          "stress_recall": 1.0,
+          "stress_precision": 0.7096774193548387,
+          "stress_f1": 0.8301886792452831,
+          "stress_fn": 0,
+          "stress_fp": 9
+        },
+        {
+          "subject": "S9",
+          "n_windows": 70,
+          "n_stress": 20,
+          "accuracy": 0.9285714285714286,
+          "stress_recall": 0.8,
+          "stress_precision": 1.0,
+          "stress_f1": 0.8888888888888888,
+          "stress_fn": 4,
+          "stress_fp": 0
+        }
+      ]
+    }
+  },
+  "split": {
+    "test_subjects": [
+      "S9",
+      "S14",
+      "S16"
+    ],
+    "development_subjects": [
+      "S2",
+      "S3",
+      "S4",
+      "S5",
+      "S6",
+      "S7",
+      "S8",
+      "S10",
+      "S11",
+      "S13",
+      "S15",
+      "S17"
+    ],
+    "n_subjects_total": 15,
+    "n_subjects_development": 12,
+    "n_subjects_test": 3,
+    "n_windows_development": 837,
+    "n_windows_test": 212,
+    "outer_folds": 4,
+    "inner_folds": 3,
+    "class_counts_all": {
+      "Baseline": 570,
+      "Stress": 313,
+      "Amusement": 166
+    },
+    "class_counts_development": {
+      "Baseline": 455,
+      "Stress": 250,
+      "Amusement": 132
+    },
+    "class_counts_test": {
+      "Baseline": 115,
+      "Stress": 63,
+      "Amusement": 34
+    },
+    "windows_per_subject": {
+      "S2": 67,
+      "S3": 68,
+      "S4": 68,
+      "S5": 70,
+      "S6": 70,
+      "S7": 70,
+      "S8": 70,
+      "S9": 70,
+      "S10": 71,
+      "S11": 70,
+      "S13": 70,
+      "S14": 70,
+      "S15": 71,
+      "S16": 72,
+      "S17": 72
+    }
+  },
+  "protocol": {
+    "held_out_first_accessed": "phase 4 (final evaluation), after model, threshold and explainability were fixed",
+    "feature_activity_determined_on": "development participants only",
+    "hyperparameter_tuning": "participant-grouped inner CV on development participants",
+    "threshold_selection": "development nested out-of-fold predictions",
+    "model_selection": "development nested out-of-fold predictions",
+    "explainability": "development out-of-fold held-out folds (permutation importance, SHAP); RF impurity importance from development training data",
+    "loso": "skipped",
+    "svm_calibration": "participant-grouped cross-fitted sigmoid calibration",
+    "feature_set": "A0",
+    "feature_construction": "row-wise from the same window's existing features; no labels, no other rows",
+    "fold_local_selector": "off",
+    "synchronization": "WESAD pickles contain no per-sample timestamps. Following the dataset documentation (the pickles hold synchronised chest, wrist and label streams), every channel is assumed to start at t = 0 of the same recording and to run at its documented sampling rate. This cannot be verified from the files: only the duration agreement between channels and labels is checked (warning above 2 s, error above 5 %). A residual clock offset between the wrist and chest devices or the labels would shift windows relative to their labels; the 80 % label-purity rule limits but does not remove this effect."
+  },
+  "fold_warnings": []
+}
